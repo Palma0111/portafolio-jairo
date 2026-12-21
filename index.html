@@ -189,6 +189,107 @@
     .work .caption p { font-size: 0.82rem; color: var(--muted); }
     .work.featured { grid-column: 1 / -1; }
     .work.featured img { height: 300px; }
+    .work { position: relative; cursor: pointer; }
+    .work:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .work-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(15,23,42,0.82);
+      color: #fff;
+      font-size: 0.78rem; font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    .work-badge::before {
+      content: "";
+      width: 14px; height: 14px;
+      background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    /* ===== VENTANA DE GALERÍA ===== */
+    body.no-scroll { overflow: hidden; }
+    .gal-modal {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15,23,42,0.96);
+      display: none;
+      flex-direction: column;
+      color: #fff;
+    }
+    .gal-modal.open { display: flex; }
+    .gal-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .gal-head h3 { flex: 1; font-size: 1.05rem; line-height: 1.25; }
+    .gal-head small { display: block; color: #94a3b8; font-weight: 400; font-size: 0.8rem; }
+    .gal-drive {
+      color: #cbd5e1; font-size: 0.82rem; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 7px 10px;
+      white-space: nowrap;
+    }
+    .gal-drive:hover { background: rgba(255,255,255,0.08); }
+    .gal-x {
+      width: 40px; height: 40px; border-radius: 10px; border: 0;
+      background: rgba(255,255,255,0.1); color: #fff; font-size: 1.5rem; line-height: 1;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .gal-x:hover { background: rgba(255,255,255,0.2); }
+    .gal-grid {
+      flex: 1; overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      padding: 12px 16px 24px;
+      align-content: start;
+    }
+    .gal-thumb {
+      position: relative; aspect-ratio: 1; border: 0; padding: 0;
+      border-radius: 10px; overflow: hidden; cursor: pointer;
+      background: #1e293b;
+    }
+    .gal-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+    .gal-thumb:hover img { transform: scale(1.05); }
+    .gal-thumb:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+    .gal-thumb.is-video::after {
+      content: "▶";
+      position: absolute; inset: 0; margin: auto;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,0.6); color: #fff;
+      display: grid; place-items: center; font-size: 1rem; padding-left: 3px;
+    }
+
+    .gal-view {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0,0,0,0.95);
+      display: none; align-items: center; justify-content: center;
+    }
+    .gal-view.open { display: flex; }
+    .gal-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 60px 56px; }
+    .gal-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+    .gal-stage iframe { width: min(100%, 900px); height: min(100%, 80vh); border: 0; border-radius: 8px; background: #000; }
+    .gal-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 46px; height: 46px; border-radius: 50%; border: 0;
+      background: rgba(255,255,255,0.14); color: #fff; font-size: 1.6rem; cursor: pointer;
+    }
+    .gal-nav:hover { background: rgba(255,255,255,0.25); }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+    .gal-view .gal-x { position: absolute; top: 12px; right: 12px; }
+    .gal-count { position: absolute; top: 20px; left: 16px; color: #cbd5e1; font-size: 0.9rem; }
+    @media (max-width: 480px) {
+      .gal-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; }
+      .gal-thumb { border-radius: 6px; }
+      .gal-drive { display: none; }
+      .gal-stage { padding: 56px 0; }
+      .gal-nav { width: 40px; height: 40px; background: rgba(0,0,0,0.45); }
+    }
 
     /* ===== CTA FINAL ===== */
     .final-cta {
@@ -331,50 +432,57 @@
         <p>Algunos de los proyectos que he realizado</p>
       </div>
       <div class="gallery">
-        <article class="work featured">
+        <article class="work featured" data-gal="ctrl" tabindex="0" role="button">
           <img src="foto1.jpg" alt="Panel de control para motores y luces">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Sistema de control para luminarias y motores</h3>
             <p>Panel con botones de arranque, paro de emergencia e indicadores.</p>
           </div>
         </article>
-        <article class="work">
+        <article class="work" data-gal="led" tabindex="0" role="button">
           <img src="foto2.jpg" alt="Tiras LED instaladas en mueble">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Tiras LED</h3>
             <p>Iluminación decorativa integrada en mueble.</p>
           </div>
         </article>
-        <article class="work">
+        <article class="work" data-gal="l240" tabindex="0" role="button">
           <img src="foto3.jpg" alt="Instalación de línea secundaria de 240 V">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Extensión de líneas secundarias de 240 V</h3>
             <p>Trabajo en altura con conductores de alimentación.</p>
           </div>
         </article>
-        <article class="work">
+        <article class="work" data-gal="emer" tabindex="0" role="button">
           <img src="foto4.jpg" alt="Luminaria de emergencia y señal de salida">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Instalación de luminarias de emergencia</h3>
             <p>Luz de emergencia y señal de salida en local comercial.</p>
           </div>
         </article>
-        <article class="work">
+        <article class="work" data-gal="com" tabindex="0" role="button">
           <img src="foto5.jpg" alt="Instalación eléctrica comercial con medidor">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Instalaciones eléctricas comerciales</h3>
             <p>Trabajo en tablero de medidor y acometida.</p>
           </div>
         </article>
-        <article class="work">
+        <article class="work" data-gal="gen" tabindex="0" role="button">
           <img src="foto6.jpg" alt="Batería y conexiones de generador">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Mantenimiento a generadores</h3>
             <p>Revisión de batería y conexiones del equipo.</p>
           </div>
         </article>
-        <article class="work">
+        <article class="work" data-gal="ac" tabindex="0" role="button">
           <img src="foto7.jpg" alt="Aire acondicionado con filtros abiertos">
+          <span class="work-badge" aria-hidden="true">Ver fotos</span>
           <div class="caption">
             <h3>Mantenimiento e instalación de aires acondicionados</h3>
             <p>Limpieza de filtros y revisión de unidad interior.</p>
@@ -402,6 +510,280 @@
     Trabajos con garantía y responsabilidad.<br>
     © Jairo Palma · Electricista profesional
   </footer>
+
+  <!-- ===== VENTANA DE GALERÍA (fotos cargadas desde Google Drive) ===== -->
+  <div class="gal-modal" id="galModal" role="dialog" aria-modal="true" aria-labelledby="galTitle">
+    <div class="gal-head">
+      <h3 id="galTitle"></h3>
+      <a class="gal-drive" id="galDrive" href="#" target="_blank" rel="noopener">Abrir en Drive</a>
+      <button class="gal-x" id="galClose" aria-label="Cerrar galería">&times;</button>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+
+  <div class="gal-view" id="galView" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <span class="gal-count" id="galCount"></span>
+    <div class="gal-stage" id="galStage"></div>
+    <button class="gal-nav gal-prev" id="galPrev" aria-label="Anterior">&#8249;</button>
+    <button class="gal-nav gal-next" id="galNext" aria-label="Siguiente">&#8250;</button>
+    <button class="gal-x" id="galViewClose" aria-label="Cerrar foto">&times;</button>
+  </div>
+
+  <script>
+    /*
+      Las fotos viven en Google Drive; la página solo guarda sus IDs.
+      Nada se descarga hasta que alguien abre una galería.
+
+      Para AGREGAR una foto: en Drive, clic derecho > Compartir > Copiar enlace.
+      El ID es la parte entre /d/ y /view. Pégalo en la lista de su categoría.
+      Para un VIDEO, ponle "v:" delante del ID (ej. "v:1AbC...").
+    */
+    const CARPETAS = {
+      ctrl: "1-0pI6DvCX-MMX1F_grLLuJ8z9b1n-Mat",
+      led:  "126Fxpzxr-AhnwyiVjrzgT7J8TEOAB2oZ",
+      l240: "1ct63jckpzcKH_QYONH_yf87OHXn7MA-t",
+      emer: "1e8S9Veqr65BlAa1k5yCtGrxYDRBjJw0A",
+      com:  "1JYtDJlDUO77Qw4zuM8Ci29LLeOHDFllt",
+      gen:  "13zJCdVRNXQmjehmhixxhk5KxxgX3Nql8",
+      ac:   "1IBIEIN5Q29A8i5kdpVB-s5o-AJ97-8iE"
+    };
+    const FOTOS = {
+      led: [
+        "1BSx5JgC2diZjFZsj7WOb7z47G5BMavvo",
+        "1aTzY5F9dT0uxUY5XiokfvHwC87sPKY-w",
+        "1bfgyOganLDM15y_hI-Bhq2vbnV1mP2yB",
+        "v:1Hs-Lj_DOUtzcOKGQxI0UII9Rhid0tI_j",
+        "v:1BZxc3x8QXl_P8xM6AAeM1FTUh-NuJOsb",
+      ],
+      l240: [
+        "1q_I0q6c0GBI-jOMar5A-WmycqRpeiD1s",
+        "1xlet_WGRUVU6UV7pXjlSITKrtlfHa2U-",
+        "12NL_sE8LJqYKMrQebH3qzgc5xxiBGUEF",
+        "v:1JoKnkHxDR-5I25IsmPwiJFwBSuTOxP5u",
+        "v:1Dgo8dxnVT2iTDCS8e5M9crCpl_njzT6D",
+      ],
+      emer: [
+        "1gd4vTqpCq_2JxEL7pTSNtxyuXwB9iWsZ",
+        "1yhRn-i7d0L6-AoGT4P9IDjWlcE9JQfWA",
+        "1SRQfptjY46I71i8t7Z1kjy1GS2C1HHxK",
+        "1H2Nk5sgV40SageGjKi0OSCDUdlMhPRgS",
+        "18ZX9pGQSm-Fn4_9lh3TXzcO4ka514jWi",
+        "1yalFd8yJ4cDXb6Fbf40ESHtfHYukxbqI",
+        "1_qfLXMt8z1l9wMYoXniqpPHO7I52E4X_",
+        "v:18dQA4h6ysE9A1-0BizcneHyRuVN2W-lP",
+      ],
+      com: [
+        "1yOYkxeC9UVjauwHIY7V4tX3yyIwRpQam",
+        "1GeZnO-lnMo_YtjfUQLbWRs279COTBzZD",
+        "19MTEMgd5qZB2iUyyYDPXJ1BlxDxOrP6R",
+        "1L9h1lxdxrz1HnXi5iUtFgcO4yipN56kv",
+        "1zpIspSKanzvYE9vd21mx8EtpkXqsTDGX",
+        "10gCZylA2wPqbhhoq3DocE_2nCh8TSQIA",
+        "1Ngx7SzCZRgb1ieLWbstQjEBgQixLrrI-",
+        "1OOvUvzyheGWZmY5zLF4279MMGfVm7Aoh",
+        "1C3e1pIHrDkD8WumqTrKDlL11sGQmfZw2",
+        "1LdPvQxqnHDdivFA_hg652YK_XEQe2HAO",
+        "1NUDGDeJNMr4KwPHobRgDQLdrrAPQa8XH",
+        "1ScImZlyWYURGagqX-qeQj3AtrAtKTZgP",
+        "1Wz5Lpv6-Z5tkPWeug_4ElFsHZ0AMfYz_",
+        "19dGlGlD0K8jJHFeMM88OkkjliS-R618b",
+        "1Ky1fTSQIEFKrODYxfPPxtxdCVVEJPim8",
+        "1QakkHfsHCQcDAH7mf6LWKzVMYGKz7HTV",
+        "1ZbmwKtlDuQN8Yk6Lzdlv5GM2UU1frXrX",
+        "1bBmyovsaaaRJ98jusrucCnFb7gNsZLjT",
+        "1Xrg9pKumoxQIZ6k00zkjlkSWY5LmiEN_",
+        "1c8vbGSsXsmoTmd7fzFk0RXlRrcEIC0WM",
+        "1UpQq7Cjh1-Kztowsm9E51P4vcCg-uYWH",
+        "13M0L50gMQjbZgTSVigNz3z0e87KK5e3B",
+        "1TjI4u0cLh-oMfVKsVv-kI3YwF9Y0Wql5",
+        "1ILLuT2IUE51zr6dyyJsZ47YXDU4jui9P",
+        "1ehD9dFXzRrphMDHWaz4c-GgANsOgXA5b",
+        "1efu1uIWD_4LMHw-EbCedEVgrY4DOniOg",
+        "1b-dyhFM0kuYpv4OLaIM-TwFJB4wx-NMZ",
+        "1lKJn51lYiZe8AXYkGW5VCqber6Sh_TF1",
+        "1QD_p8qoB71ZehZmR-0G_0BPPHHMJP_-Q",
+        "1evieukXGsCxG_knOYnW5C2F6p3UhxTPX",
+        "1M0n7nkUANyYJcIaa3ZeE5pP3rp8p-kl0",
+        "12nSmB2DLf70qMfDXrUpmtTOSce0O0dVS",
+        "1E1RbDOiSdCFSZWEEG6poTVmNXcJm7c8c",
+        "1UncbtohKbLsB0UxvV7xh2OheIEKYhcgt",
+        "18R3K6mPlZo6Y0evUqDfyvQLepyPtngs8",
+        "1LpP2VRWcUppjir7NK20hmlMOi-me6H7G",
+        "v:1sgXMBeIN91lKWXGocx8zlVAqrKyIa4Jp",
+        "v:1WYRkbsuPNUGaWuJekBQPoghs-NG423j4",
+        "v:1H_rJuvmH4Qo2O4kGHbTJZczRN1hgzO9C",
+      ],
+      gen: [
+        "1iO1dfo8Q9WWUr8TtYMYFcVVcjMd_HEEz",
+        "1PDheM84_byQ0Zqkc2X9mj9ofz-14791l",
+        "1Nn4BC5ztLHAWoVZNLFgeq0We0mHHmeM5",
+        "1M-nrDbFxJml0mKD3RpYObIwG494KImrE",
+        "1gTYNOqoZB65KhoZVJozQXOPe70oWCpT-",
+        "v:1LYMDTIzY4RMer0inxZMYJhC8gK3pvZAV",
+      ],
+      ac: [
+        "10dKa1-Bd17JrjdVW8kcR2u9FVIH2bBd6",
+        "1vU1oLP9ksKAB8YJJKMkIslSTXP5fMCgn",
+        "1RnIbomtF2xu_Ezrxju6n0Eiz9_SkGSCR",
+        "1Y9WJrfouKW6iR0fcIyDJLqZWdC3LEGsS",
+        "1MxWDkfC1brJb18HprFILQKhkXJTAmB2Z",
+        "1LfX2YzJVxxZeqkIHIFdweibo_m8v5nnc",
+        "1AhA17VicgnLPkYpWPzZ5g9eX37zoiPMN",
+        "18Hjwpw60HkfBR7C85D3sr1rHBV8oXrP0",
+        "1z-4W7uEJ9RbYVnP2-XZunE7pJiYVnm8Z",
+        "1u3-z1sfMxnZYycb7z5xkyr2IK7NaKWfD",
+        "1AuF4mVMzM-mYc4IoPKiB_oYPv5TyXVHZ",
+        "1fzUnmNVpZfYYxbmmbGrWhmw_kUIBe8MA",
+        "1E8Dj62vN3TpEbRT4lqcAs259SYsobhxt",
+        "v:1sd_Pk2DTrNS0ocOQKKGcqWWMsZQCvjx8",
+        "v:1uyRofYfpMKH68bFiaokV2rWT3RL0ethH",
+        "v:1lbs5GFJmdNtF7CuNUWcPiy1Jnte0lRMM",
+      ],
+      ctrl: [
+        "1TzriidLkFALatufL6x0gmedcpm2u56dr",
+        "1ptAfAOcaMnsQQpR7w-_-LBAI7vo56i_I",
+        "1t7yfUKTkUY4naps994lXkazH-HwYbRrJ",
+        "1GGKgf7y7XRK4bjhS8ibsTgLKEt-nAHdu",
+        "1p8vrwPmuHNLd8uz605mv_8ENvleZAjv4",
+        "1sXcjRzJTtJljEENB_uVgnse1174N9QWW",
+        "1V2SlJOeijy_6ehnNM_c2Ss851eCDOG7h",
+        "120OUwhrTvEziaO4MTr0xCmCTZHhxtHq7",
+        "1jmDzrXvAoOGuWRJp9pvtL1v4jSue4tUL",
+        "1k99D721OeCRD-xiZI97vsK_c3rHWRS1l",
+        "1lWL0zGpPpkhANskbectqH8qe8XLbrP0w",
+        "1fu2pRPPDB-F9KzIXPlz-c7OmHz3nRTrj",
+        "1dW7OOWUizHULBHrEW6F9XEfIGSomjv7b",
+        "1M6o1_SNgzuNkyWqY0b4SQvIKki9ZR2lb",
+        "18Mg_ceTiwgEMMf79jtt1tlu7qVJ81m5U",
+        "1ORX8LYMOfsNBdKsexNSMnQXjEtHRSOhA",
+        "1ecSCF6RM8PHflSB6SWML0byS-eLKY8fW",
+        "1Ey0NT0bh4esnSxgTG6In7zJ54xtJ9Q5p",
+        "1FkuyhuXGo-Kaou8Vt3f1Z8xvSOQ9r8OO",
+        "1mBtwKutYuw-r10js6AlJHE4aNV-pwuem",
+        "1cUKeNnWEpcOfuAe47V5bJFvrn4paXiNH",
+        "11f0E76ismP39Ix7esl4i-4dHKedDlcvn",
+        "1-Z50O6Cd9wq3CvAmpwjbHU1PDvROI-W6",
+        "1_5hJQLpono8P9nstXVm05aw5c2KukSQ9",
+      ]
+    };
+
+    (function () {
+      const thumb = (id, w) => "https://drive.google.com/thumbnail?id=" + id + "&sz=w" + w;
+      const $ = (id) => document.getElementById(id);
+      const modal = $("galModal"), grid = $("galGrid"), view = $("galView"), stage = $("galStage");
+      let items = [], idx = 0, lastFocus = null, closingViaBack = false, pendingOpen = null;
+
+      // Mostrar cuántos archivos tiene cada tarjeta
+      document.querySelectorAll(".work[data-gal]").forEach((card) => {
+        const list = FOTOS[card.dataset.gal] || [];
+        const nV = list.filter((x) => x.startsWith("v:")).length, nF = list.length - nV;
+        const badge = card.querySelector(".work-badge");
+        if (badge) badge.textContent = nF + " fotos" + (nV ? " · " + nV + (nV > 1 ? " videos" : " video") : "");
+        const open = () => abrir(card);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+
+      function abrir(card) {
+        // Si todavía se está cerrando la galería anterior, abrir esta al terminar
+        if (closingViaBack) { pendingOpen = card; return; }
+        const key = card.dataset.gal;
+        lastFocus = card;
+        items = (FOTOS[key] || []).map((x) => x.startsWith("v:") ? { id: x.slice(2), video: true } : { id: x, video: false });
+        $("galTitle").innerHTML = "";
+        $("galTitle").append(card.querySelector("h3").textContent);
+        const sm = document.createElement("small");
+        sm.textContent = card.querySelector(".work-badge").textContent;
+        $("galTitle").append(sm);
+        $("galDrive").href = "https://drive.google.com/drive/folders/" + CARPETAS[key];
+        grid.innerHTML = "";
+        items.forEach((it, i) => {
+          const b = document.createElement("button");
+          b.className = "gal-thumb" + (it.video ? " is-video" : "");
+          b.setAttribute("aria-label", (it.video ? "Ver video " : "Ver foto ") + (i + 1));
+          const img = document.createElement("img");
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.alt = "";
+          img.src = thumb(it.id, 400);
+          b.append(img);
+          b.addEventListener("click", () => ver(i));
+          grid.append(b);
+        });
+        grid.scrollTop = 0;
+        modal.classList.add("open");
+        document.body.classList.add("no-scroll");
+        $("galClose").focus();
+        history.pushState({ gal: 1 }, "");
+      }
+
+      function cerrar(fromHistory) {
+        if (view.classList.contains("open")) cerrarVista();
+        modal.classList.remove("open");
+        document.body.classList.remove("no-scroll");
+        grid.innerHTML = "";
+        if (lastFocus) lastFocus.focus();
+        if (!fromHistory && history.state && history.state.gal) { closingViaBack = true; history.back(); }
+      }
+
+      function ver(i) {
+        idx = (i + items.length) % items.length;
+        const it = items[idx];
+        stage.innerHTML = "";
+        if (it.video) {
+          const f = document.createElement("iframe");
+          f.src = "https://drive.google.com/file/d/" + it.id + "/preview";
+          f.allow = "autoplay; fullscreen";
+          f.allowFullscreen = true;
+          stage.append(f);
+        } else {
+          const img = document.createElement("img");
+          img.alt = $("galTitle").firstChild.textContent + " – foto " + (idx + 1);
+          img.src = thumb(it.id, 1600);
+          stage.append(img);
+          // precargar la siguiente
+          const nx = items[(idx + 1) % items.length];
+          if (nx && !nx.video) new Image().src = thumb(nx.id, 1600);
+        }
+        $("galCount").textContent = (idx + 1) + " / " + items.length;
+        view.classList.add("open");
+      }
+      function cerrarVista() { view.classList.remove("open"); stage.innerHTML = ""; }
+
+      $("galClose").addEventListener("click", () => cerrar(false));
+      $("galViewClose").addEventListener("click", cerrarVista);
+      $("galPrev").addEventListener("click", () => ver(idx - 1));
+      $("galNext").addEventListener("click", () => ver(idx + 1));
+      view.addEventListener("click", (e) => { if (e.target === view || e.target === stage) cerrarVista(); });
+
+      document.addEventListener("keydown", (e) => {
+        if (view.classList.contains("open")) {
+          if (e.key === "Escape") cerrarVista();
+          else if (e.key === "ArrowLeft") ver(idx - 1);
+          else if (e.key === "ArrowRight") ver(idx + 1);
+        } else if (modal.classList.contains("open") && e.key === "Escape") cerrar(false);
+      });
+
+      // Deslizar con el dedo en celular
+      let x0 = null;
+      view.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      view.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) ver(idx + (dx < 0 ? 1 : -1));
+      });
+
+      // Botón "atrás" del celular cierra la galería en vez de salir de la página
+      window.addEventListener("popstate", () => {
+        if (closingViaBack) {
+          closingViaBack = false;
+          if (pendingOpen) { const c = pendingOpen; pendingOpen = null; abrir(c); }
+          return;
+        }
+        if (modal.classList.contains("open")) cerrar(true);
+      });
+    })();
+  </script>
 
 </body>
 </html>
